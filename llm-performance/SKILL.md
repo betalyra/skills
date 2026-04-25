@@ -36,7 +36,7 @@ description: Enforces latency/throughput/cost rules for LLM-calling code. Use wh
 ## Rules (priority order)
 
 ### 1. Fastest model that's good enough
-Default small/fast variant (Gemini Flash, Haiku, GPT mini/nano, Groq OSS). Promote to frontier only when quality requires. Multi-task → route per request. → `model-selection-and-routing.md`
+Discover what's in use (read code, ask user, WebFetch provider docs — verify model names are current; treat training-data names as stale). Categorise workload: single task class, multiple distinct classes, or variable-complexity within one. Match strategy: downgrade / classification / self-upgrade. Propose, don't impose. Conservative on existing apps; optimistic on greenfield. → `model-selection-and-routing.md`
 
 ### 2. Minimise output tokens
 Output = 2–4× input cost, dominant latency contributor.
